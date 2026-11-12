@@ -147,27 +147,30 @@ marker or otherwise make the code look like an obvious hack.
 
 ## Agents
 
-Use the following agents (from the
-[skillbox](https://github.com/alexandreroman/skillbox) plugin) for all code
-tasks:
+When the [skillbox](https://github.com/alexandreroman/skillbox) plugin is
+available (it ships subagents and skills, e.g. for Claude Code), use its
+agents for all code tasks:
 
 - **code-writer** — for ANY task that writes, modifies, or refactors code,
-  including one-line fixes. Never use Edit/Write directly on source files —
-  always delegate to this agent.
+  including one-line fixes. Never edit source files directly — always
+  delegate to this agent.
 - **code-reviewer** — for read-only code review before merging or when
   investigating issues.
 
 ## Memory
 
 At the start of every conversation, read `.claude/project-memory/MEMORY.md` to
-load project context from previous conversations.
+load project context from previous conversations. The project memory is plain
+Markdown shared with the team through Git: `MEMORY.md` is a one-line-per-note
+index of the notes under `.claude/project-memory/references/`.
 
-Use the **project-memory** skill (from the
-[skillbox](https://github.com/alexandreroman/skillbox) plugin) proactively —
-without being asked — whenever the conversation reveals project decisions,
-deadlines, team context, external references, workflow preferences, or
-corrective feedback worth persisting across conversations.
+Persist proactively — without being asked — whenever the conversation reveals
+project decisions, deadlines, team context, external references, workflow
+preferences, or corrective feedback worth keeping across conversations. Use
+the **project-memory** skill from skillbox when it is available; otherwise
+write the note under `references/` and its index line in `MEMORY.md` by hand,
+following the conflict and wording rules at the top of `MEMORY.md`.
 
-**Important:** Always use the **project-memory** skill to persist information.
-Never use the built-in auto-memory system for project decisions or context —
-it is local and not shared with the team.
+**Important:** Persist project information only in this project memory. Never
+use an agent's built-in or local memory system for project decisions or
+context — it is not shared with the team.
