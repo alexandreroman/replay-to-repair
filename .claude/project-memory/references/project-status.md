@@ -6,7 +6,7 @@ type: project
 
 # Project status
 
-As of 2026-09-22, the demo is feature-complete and both Maven modules build
+As of 2026-11-12, the demo is feature-complete and both Maven modules build
 green.
 
 Implemented and committed:
@@ -118,12 +118,12 @@ Implemented and committed:
   `frontend/**`, `gateway/**`, `LICENSE`, `.gitignore`); `workflow_dispatch`
   is unfiltered so manual runs always run.
 
-The worker suite is 37/37 green with the intentional bug committed. `make
-test` runs 29 of them offline in about eight seconds: `OwnerSelectorTest` and
+The worker suite is 36/36 green with the intentional bug committed. `make
+test` runs 28 of them offline in about eight seconds: `OwnerSelectorTest` and
 `JevOwnerSelectorTest` carry the JUnit `live` tag and `worker/pom.xml`
 excludes that tag through the `excluded.test.groups` property, so the default
 run makes no network call and needs no API key. `make test-live` and CI clear
-the property and run all 37.
+the property and run all 36.
 `OwnerSelectorTest` (a `@SpringBootTest` exercising the real
 `LlmOwnerSelector` bean with the injected `ChatClient`) and
 `JevOwnerSelectorTest` (a `@SpringBootTest` under the `jev` profile, calling Jev

@@ -34,7 +34,7 @@ assertion on the settle check above. Reading `opacity`, `offsetHeight`, or
 `innerText` on a freshly loaded background page proves nothing about the
 render. See [[frontend-tailwind-v4-browser]] for where these keyframes live.
 
-## Two more traps in the same family
+## More traps in the same family
 
 `casper browser wait --js` evaluates its argument as an **expression**. A
 predicate opening with `const` raises `SyntaxError: Unexpected keyword
@@ -48,3 +48,9 @@ The Temporal Web UI's User Metadata tab renders its Markdown outside
 `document.body.innerText` — asserting on page text reports the summary and
 details as missing while the tab displays them correctly. Confirm that tab
 with `casper browser screenshot` (see [[temporal-user-metadata-ui-only]]).
+
+Opening that tab also logs one console error, `ResizeObserver loop completed
+with undelivered notifications`, sourced from the Web UI's own page. It is
+benign browser noise from the Web UI, not a project regression: a
+`casper browser console --level error` check on the Web UI reads clean apart
+from it.
