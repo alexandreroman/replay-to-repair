@@ -94,18 +94,6 @@ package itself holds what both engines share — the `OwnerSelector` contract,
 `OwnerAssignment`, `Issue` — plus the Workflow and Activity implementations
 the Temporal worker auto-discovers.
 
-The LLM engine runs with Anthropic's extended thinking off (`chatOptions` in
-`ChatClientConfiguration`), which is a **workaround for an upstream Spring AI
-defect**, not a tuning knob: `AnthropicChatModel#buildGenerations` puts the
-generation it builds for a `thinking` content block ahead of the aggregate
-generation carrying the answer, and `ChatResponse#getResult()` — what
-`entity(...)` reads — returns the first one, so a structured-output call parses
-the thinking text instead of the JSON and fails intermittently.
-`ChatClientSettingsTest` pins the setting; the property
-`spring.ai.anthropic.chat.thinking` cannot carry it, because Boot's binder
-cannot construct the Anthropic SDK type it is declared as. The setting goes
-away once Spring AI reads the aggregate generation.
-
 The roster therefore exists twice, and `TriageRosterConsistencyTest` holds
 the two copies in step. Run the Jev engine with `SPRING_PROFILES_ACTIVE=jev`
 and a `TYPESAFE_API_KEY` in `.env`.

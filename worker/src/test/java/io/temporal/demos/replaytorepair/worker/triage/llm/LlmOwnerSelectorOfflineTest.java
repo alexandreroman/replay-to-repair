@@ -55,8 +55,8 @@ class LlmOwnerSelectorOfflineTest {
         });
     }
 
-    // The generation AnthropicChatModel#buildGenerations appends after its content-block loop,
-    // holding the text accumulated from every text block — the JSON the converter reads.
+    // The generation AnthropicChatModel#buildGenerations places first, holding the text accumulated
+    // from every text block — the JSON the converter reads.
     private static Generation answerGeneration(String text) {
         return new Generation(AssistantMessage.builder().content(text).build(), END_TURN);
     }
@@ -68,14 +68,14 @@ class LlmOwnerSelectorOfflineTest {
         // model id for its "model" meter tag.
         given(chatModel.getOptions()).willReturn(options);
         given(chatModel.call(any(Prompt.class))).willReturn(new ChatResponse(List.of(generations)));
-        return new LlmOwnerSelector(chatClientFor(chatModel, options), chatModel, meterRegistry);
+        return new LlmOwnerSelector(chatClientFor(chatModel), chatModel, meterRegistry);
     }
 
-    // Built through the production configuration rather than by hand, so the tools and the default
-    // options it puts on the shared bean are the ones under test here.
-    private static ChatClient chatClientFor(ChatModel chatModel, AnthropicChatOptions options) {
+    // Built through the production configuration rather than by hand, so the tools it puts on the
+    // shared bean are the ones under test here.
+    private static ChatClient chatClientFor(ChatModel chatModel) {
         var configuration = new ChatClientConfiguration();
         var skills = configuration.skills(List.of(new ClassPathResource("skills")));
-        return configuration.chatClient(ChatClient.builder(chatModel), skills, options);
+        return configuration.chatClient(ChatClient.builder(chatModel), skills);
     }
 }

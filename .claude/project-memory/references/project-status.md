@@ -30,9 +30,8 @@ Implemented and committed:
   interface, selected by Spring profile (see [[skills-tool-owner-roster]] and
   [[demo-design-constraints]]). `LlmOwnerSelector` (`@Profile("!jev")`, the
   default) calls Claude through Spring AI, with the roster loaded model-side
-  from `SKILL.md` via `SkillsTool` and extended thinking disabled so the
-  answer is the response's only generation (see
-  [[anthropic-thinking-breaks-structured-output]]); its output contract
+  from `SKILL.md` via `SkillsTool` and the model's default thinking
+  behaviour (see [[structured-output-with-thinking]]); its output contract
   covers the chosen owner
   (or the `none` token when no owner fits) plus a one-sentence reason, parsed
   defensively with Jackson (unknown fields ignored, explicit property names,
@@ -141,10 +140,8 @@ also pins the request the engine sends — the `state` keys, the criteria built
 from the roster, and the order the options reach the model.
 `JevClientSettingsTest` boots the `jev` profile with a dummy key and pins the
 two settings the Activity's retry and deadline guarantees rest on:
-`retryPolicy().maxRetries()` at 0 and `timeout()` at 20s, and
-`ChatClientSettingsTest` does the same for the LLM engine's one chat option,
-extended thinking off (see
-[[anthropic-thinking-breaks-structured-output]]). `LlmOwnerSelectorOfflineTest`
+`retryPolicy().maxRetries()` at 0 and `timeout()` at 20s.
+`LlmOwnerSelectorOfflineTest`
 drives the selector through a mocked `ChatModel` for its happy path, the only
 offline coverage of that engine end to end.
 `OwnerSelectorProfileTest` pins `LlmOwnerSelector` as the default
