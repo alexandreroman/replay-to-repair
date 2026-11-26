@@ -8,7 +8,7 @@ services:
   # Single process with a built-in database and Web UI. The UI is served through
   # the gateway at /temporal (http://localhost:8080/temporal), not a direct port.
   temporal:
-    image: temporalio/temporal:latest
+    image: temporalio/temporal:1.10.1
     command:
       - server
       - start-dev
@@ -41,7 +41,7 @@ services:
   # Markdown rendering is all this serves: it is not a second cluster, and it
   # points at the dev server only because the Web UI expects a cluster address.
   markdown-renderer:
-    image: temporalio/ui:latest
+    image: temporalio/ui:2.58.1
     environment:
       TEMPORAL_ADDRESS: temporal:7233
     healthcheck:
